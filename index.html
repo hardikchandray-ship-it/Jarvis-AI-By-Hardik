@@ -1,130 +1,315 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI</title>
+<title>JARVIS AI - By Hardik</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#030914;
-color:#00eaff;
-font-family:Arial,sans-serif;
-text-align:center;
+* {
+  box-sizing: border-box;
 }
-header{padding:25px}
-h1{letter-spacing:5px;text-shadow:0 0 15px #00eaff}
-.circle{
-width:180px;height:180px;
-border:3px solid #00eaff;
-border-radius:50%;
-margin:30px auto;
-display:grid;
-place-items:center;
-font-size:65px;
-box-shadow:0 0 35px #00eaff;
-animation:pulse 2s infinite;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #102747, #020711 70%);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
 }
-@keyframes pulse{
-50%{box-shadow:0 0 60px #008cff}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
 }
-button,select,input{
-padding:14px;
-margin:8px;
-border-radius:12px;
-border:1px solid #00eaff;
-background:#10243a;
-color:white;
-font-size:16px;
+
+h1 {
+  color: #36cfff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #00aaff;
 }
-input{width:85%;max-width:350px}
-#answer{color:white;padding:20px;min-height:60px}
+
+.subtitle {
+  color: #9bbbd0;
+  font-size: 13px;
+}
+
+.circle {
+  width: 190px;
+  height: 190px;
+  margin: 35px auto;
+  border: 3px solid #16bfff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  color: #42d5ff;
+  box-shadow: 0 0 25px #008cff, inset 0 0 25px #008cff;
+}
+
+.status {
+  color: #55d9ff;
+  min-height: 25px;
+  margin: 15px;
+}
+
+select, input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #168dcc;
+  border-radius: 10px;
+  background: #07182b;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 14px;
+  margin: 7px 3px;
+  border: none;
+  border-radius: 10px;
+  background: #078bd0;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #005b91;
+}
+
+.mic {
+  width: 100%;
+  background: #00a9e8;
+  font-size: 18px;
+}
+
+.answer {
+  margin-top: 20px;
+  padding: 16px;
+  min-height: 65px;
+  background: #07182b;
+  border: 1px solid #12618d;
+  border-radius: 12px;
+  color: #d8f5ff;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>J.A.R.V.I.S</h1>
-<p>PERSONAL AI ASSISTANT</p>
-</header>
+
+<div class="container">
+
+<h1>JARVIS AI</h1>
+<p class="subtitle">PERSONAL ASSISTANT • BY HARDIK</p>
 
 <div class="circle">J</div>
 
+<div class="status" id="status">
+JARVIS is ready.
+</div>
+
 <select id="language">
-<option value="hi-IN">Hindi</option>
-<option value="en-US">English</option>
+  <option value="en-IN">English</option>
+  <option value="hi-IN">हिंदी</option>
 </select>
 
-<p id="status">JARVIS ONLINE</p>
+<input
+  type="text"
+  id="command"
+  placeholder="Ask something to JARVIS..."
+/>
 
-<button onclick="listen()">🎤 TALK TO JARVIS</button>
-<br>
-<input id="command" placeholder="Type your command">
 <button onclick="runCommand()">SEND</button>
 
-<div id="answer">नमस्ते! मैं JARVIS हूँ।</div>
+<button class="mic" onclick="listen()">🎙 SPEAK TO JARVIS</button>
+
+<div class="answer" id="answer">
+Hello Hardik! I am JARVIS. How can I help you?
+</div>
+
+</div>
 
 <script>
-const answer=document.getElementById("answer");
-const status=document.getElementById("status");
+const commandBox = document.getElementById("command");
+const statusBox = document.getElementById("status");
+const answerBox = document.getElementById("answer");
+const languageBox = document.getElementById("language");
 
-function speak(message){
-answer.innerText=message;
-let speech=new SpeechSynthesisUtterance(message);
-speech.lang=document.getElementById("language").value;
-speechSynthesis.cancel();
-speechSynthesis.speak(speech);
-}
+function speak(message) {
+  answerBox.innerText = message;
 
+  if (!("speechSynthesis" in window)) {
+    statusBox.innerText = "Voice output is not supported.";
+    return;
+  }
 
-function runCommand(){
-let c=document.getElementById("command").value.toLowerCase();
+  window.speechSynthesis.cancel();
 
-if(c.includes("hello")||c.includes("hi")||c.includes("नमस्ते")){
-speak("नमस्ते हार्दिक! मैं JARVIS हूँ। बताइए, मैं आपकी क्या मदद कर सकता हूँ?");
-}
-else if(c.includes("time")||c.includes("समय")){
-speak("अभी समय है "+new Date().toLocaleTimeString());
-}
-else if(c.includes("your name")||c.includes("who are you")||c.includes("नाम")){
-speak("My name is JARVIS. I am your personal assistant.");
-}
-else if(c.includes("date")||c.includes("तारीख")){
-speak("आज की तारीख "+new Date().toLocaleDateString());
-}
-else if(c.includes("how are you")||c.includes("कैसे हो")){
-speak("I am fine Hardik. How can I help you?");
-}
-else if(c.includes("what can you do")||c.includes("क्या कर सकते हो")){
-speak("मैं आपका नाम बता सकता हूँ, समय और तारीख बता सकता हूँ और कुछ आसान सवालों का जवाब दे सकता हूँ।");
-}
-else if(c.includes("thank you")||c.includes("धन्यवाद")){
-speak("You are welcome Hardik!");
-}
-else{
-speak("माफ कीजिए, मैं अभी इस सवाल का जवाब नहीं जानता।");
-}
+  let speech = new SpeechSynthesisUtterance(message);
+  speech.lang = languageBox.value;
+  speech.rate = 0.95;
+  speech.pitch = 1;
+
+  speech.onstart = function() {
+    statusBox.innerText = "JARVIS is speaking...";
+  };
+
+  speech.onend = function() {
+    statusBox.innerText = "JARVIS is ready.";
+  };
+
+  window.speechSynthesis.speak(speech);
 }
 
+function runCommand() {
+  let c = commandBox.value.toLowerCase().trim();
 
-function listen(){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){
-status.innerText="Voice recognition not supported";
-return;
+  c = c.replace(/[.,!?।]/g, " ").replace(/\s+/g, " ");
+
+  if (!c) {
+    speak("Please say or type something.");
+    return;
+  }
+
+  if (
+    c.includes("hello") ||
+    c.includes("hi") ||
+    c.includes("नमस्ते") ||
+    c.includes("हेलो")
+  ) {
+    speak("Hello Hardik! I am JARVIS. How can I help you?");
+  }
+
+  else if (
+    c.includes("what is your name") ||
+    c.includes("your name") ||
+    c.includes("who are you") ||
+    c.includes("तुम्हारा नाम") ||
+    c.includes("आपका नाम")
+  ) {
+    speak("My name is JARVIS. I am your personal assistant, created for Hardik.");
+  }
+
+  else if (
+    c.includes("how are you") ||
+    c.includes("कैसे हो") ||
+    c.includes("कैसे हैं")
+  ) {
+    speak("I am working perfectly. Thank you for asking, Hardik.");
+  }
+
+  else if (
+    c.includes("time") ||
+    c.includes("समय") ||
+    c.includes("कितने बजे")
+  ) {
+    speak("The current time is " + new Date().toLocaleTimeString());
+  }
+
+  else if (
+    c.includes("date") ||
+    c.includes("तारीख") ||
+    c.includes("आज कौन सा दिन")
+  ) {
+    speak("Today's date is " + new Date().toLocaleDateString());
+  }
+
+  else if (
+    c.includes("what can you do") ||
+    c.includes("क्या कर सकते हो") ||
+    c.includes("तुम क्या कर सकते")
+  ) {
+    speak("I can greet you, tell the time and date, and answer some basic commands. More features will be added later.");
+  }
+
+  else if (
+    c.includes("thank you") ||
+    c.includes("धन्यवाद") ||
+    c.includes("शुक्रिया")
+  ) {
+    speak("You are welcome, Hardik.");
+  }
+
+  else if (
+    c.includes("help") ||
+    c.includes("मदद")
+  ) {
+    speak("You can ask my name, the time, today's date, or say hello.");
+  }
+
+  else {
+    speak("Sorry Hardik, I do not know the answer to this question yet. More intelligence will be added later.");
+  }
+
+  commandBox.value = "";
 }
-const r=new SR();
-r.lang=document.getElementById("language").value;
-r.onstart=()=>status.innerText="LISTENING...";
-r.onresult=e=>{
-document.getElementById("command").value=e.results[0][0].transcript;
-runCommand();
-};
-r.onerror=()=>status.innerText="MIC ERROR";
-r.onend=()=>status.innerText="JARVIS READY";
-r.start();
+
+let recognition;
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    statusBox.innerText = "Listening...";
+  };
+
+  recognition.onresult = function(event) {
+    let result = event.results[0][0].transcript;
+
+    commandBox.value = result;
+    statusBox.innerText = "You said: " + result;
+
+    runCommand();
+  };
+
+  recognition.onerror = function(event) {
+    statusBox.innerText = "Microphone error: " + event.error;
+  };
+
+  recognition.onend = function() {
+    if (statusBox.innerText === "Listening...") {
+      statusBox.innerText = "JARVIS is ready.";
+    }
+  };
 }
+
+function listen() {
+  if (!recognition) {
+    speak("Speech recognition is not supported in this browser. Please try Chrome.");
+    return;
+  }
+
+  recognition.lang = languageBox.value;
+
+  try {
+    recognition.start();
+  } catch (error) {
+    statusBox.innerText = "Please wait and try the microphone again.";
+  }
+}
+
+languageBox.addEventListener("change", function() {
+  statusBox.innerText = "Language changed.";
+});
 </script>
+
 </body>
 </html>
