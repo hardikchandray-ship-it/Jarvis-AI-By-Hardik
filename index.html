@@ -77,25 +77,36 @@ speechSynthesis.cancel();
 speechSynthesis.speak(speech);
 }
 
+
 function runCommand(){
 let c=document.getElementById("command").value.toLowerCase();
 
-if(c.includes("hello")||c.includes("नमस्ते")){
-speak("नमस्ते हार्दिक! मैं JARVIS हूँ।");
+if(c.includes("hello")||c.includes("hi")||c.includes("नमस्ते")){
+speak("नमस्ते हार्दिक! मैं JARVIS हूँ। बताइए, मैं आपकी क्या मदद कर सकता हूँ?");
 }
 else if(c.includes("time")||c.includes("समय")){
 speak("अभी समय है "+new Date().toLocaleTimeString());
 }
-else if(c.includes("your name")||c.includes("नाम")){
-speak("My name is JARVIS.");
+else if(c.includes("your name")||c.includes("who are you")||c.includes("नाम")){
+speak("My name is JARVIS. I am your personal assistant.");
 }
 else if(c.includes("date")||c.includes("तारीख")){
 speak("आज की तारीख "+new Date().toLocaleDateString());
 }
+else if(c.includes("how are you")||c.includes("कैसे हो")){
+speak("I am fine Hardik. How can I help you?");
+}
+else if(c.includes("what can you do")||c.includes("क्या कर सकते हो")){
+speak("मैं आपका नाम बता सकता हूँ, समय और तारीख बता सकता हूँ और कुछ आसान सवालों का जवाब दे सकता हूँ।");
+}
+else if(c.includes("thank you")||c.includes("धन्यवाद")){
+speak("You are welcome Hardik!");
+}
 else{
-speak("यह कमांड अभी उपलब्ध नहीं है।");
+speak("माफ कीजिए, मैं अभी इस सवाल का जवाब नहीं जानता।");
 }
 }
+
 
 function listen(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
