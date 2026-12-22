@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI - By Hardik</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b18;color:#fff;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+}
+.container{width:100%;max-width:420px}
+h1{color:#00d9ff;letter-spacing:4px}
+.circle{
+ width:190px;height:190px;border:3px solid #00d9ff;
+ border-radius:50%;margin:30px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 30px #00d9ff55;
+ font-size:65px;color:#00d9ff;
+}
+button{
+ background:#00cfff;color:#00121c;border:0;
+ padding:15px 25px;border-radius:30px;
+ font-size:17px;font-weight:bold;margin:8px;
+}
+#status{color:#00d9ff;margin:20px}
+#answer{line-height:1.6;min-height:50px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>JARVIS AI</h1>
+<p>PERSONAL VOICE ASSISTANT</p>
+<div class="circle">J</div>
+<div id="status">JARVIS तैयार है</div>
+<button onclick="startListening()">🎙️ बात करें</button>
+<button onclick="speak('Hello Hardik, I am Jarvis.')">🔊 आवाज़ सुनें</button>
+<p id="answer">नमस्ते! मैं आपका JARVIS हूँ।</p>
+</div>
+<script>
+const statusText=document.getElementById("status");
+const answer=document.getElementById("answer");
+
+function speak(text){
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="hi-IN";
+ speechSynthesis.speak(speech);
+ answer.innerText=text;
+}
+
+function startListening(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  statusText.innerText="इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.onstart=()=>statusText.innerText="सुन रहा हूँ...";
+ recognition.onresult=(event)=>{
+  const command=event.results[0][0].transcript.toLowerCase();
+  statusText.innerText="आपने कहा: "+command;
+  if(command.includes("नमस्ते")||command.includes("hello")){
+   speak("नमस्ते Hardik, बताइए मैं आपकी क्या मदद करूँ?");
+  }else if(command.includes("समय")||command.includes("time")){
+   speak("अभी समय है "+new Date().toLocaleTimeString("hi-IN"));
+  }else if(command.includes("गूगल")){
+   speak("गूगल खोल रहा हूँ");
+   window.open("https://www.google.com","_blank");
+  }else{
+   speak("मैंने सुना: "+command+"। अभी मैं सीख रहा हूँ।");
+  }
+ };
+ recognition.onerror=()=>statusText.innerText="आवाज़ सुनने में समस्या हुई।";
+ recognition.start();
+}
+</script>
+</body>
+</html>
